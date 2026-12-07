@@ -36,7 +36,11 @@
 
 <section class="tab" id="d3"><div class="card"><h2>Schéma 3D (glisser pour tourner)</h2><div id="c3d"></div></div></section>
 <section class="tab" id="pdf"><div class="card"><h2>Article (Abstract_2.pdf)</h2><iframe src="{{ url_for('static', filename='Abstract_2.pdf') }}"></iframe></div></section>
-<section class="tab" id="cmp"><div class="card"><h2>Comparaison Python (CoolProp) vs DWSIM (Peng-Robinson)</h2><div id="tc"></div></div></section>
+<section class="tab" id="cmp"><div class="card"><h2>Comparaison Python (CoolProp) vs DWSIM (Peng-Robinson)</h2><div id="tc"></div></div>
+<div class="card note"><h2>Analyse des écarts : Comparaison Python / DWSIM</h2>
+<p>Les deux simulations concordent à moins de 0,3 % sur les températures et les pressions des flux, et à 0,04 % sur le travail de la pompe. Le petit écart sur les pressions vient de l'équation d'état : CoolProp utilise l'équation de référence de l'ammoniac, DWSIM utilise Peng-Robinson. Le travail de la turbine diffère de 3 % (32,21 kW contre 31,25 kW), car le titre en sortie dépend du rendement isentropique effectivement appliqué (x₂ = 0,9847 dans DWSIM contre 0,9812 en Python).</p>
+<p>L'écart principal concerne la température de sortie de l'eau profonde : 7,04 °C dans DWSIM contre 13,12 °C en Python. Le bilan d'énergie du condenseur donne Q<sub>c</sub> = ṁ(h₂ − h₃) ≈ 1202 kW. Avec 35,36 kg/s d'eau pure (cp = 4,186 kJ/kg·K), cela donne un échauffement de 8,1 K, soit 13,12 °C. Ce résultat est cohérent avec le bilan global du cycle (Q<sub>c</sub> ≈ Q<sub>b</sub> − W<sub>t</sub> + W<sub>p</sub>), et avec l'eau de surface, où les deux outils concordent (23,43 °C contre 23,37 °C). À l'inverse, 7,04 °C correspond à un échauffement de seulement 2 K, donc à environ 300 kW échangés, soit quatre fois moins que la puissance du cycle. Cette valeur est incompatible avec la conservation de l'énergie si le flux d'eau profonde est de l'eau pure.</p>
+<p>L'origine la plus probable est la définition de ce flux dans DWSIM : sa composition est de 50 % NH₃ et 50 % H₂O au lieu de 100 % H₂O, ce qui modifie sa capacité thermique. Il faut corriger la composition (100 % eau), vérifier le débit massique (35 356,4 g/s) et relancer la simulation pour confirmer que l'écart disparaît.</p></div></section>
 </main>
 <footer>Année universitaire 2026-2027 · <span class="formula">N₂ + 3 H₂ ⇌ 2 NH₃</span></footer>
 <script src="{{ url_for('static', filename='bg.js', v=6) }}"></script>

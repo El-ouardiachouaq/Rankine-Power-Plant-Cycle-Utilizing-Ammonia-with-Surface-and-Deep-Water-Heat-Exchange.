@@ -65,3 +65,5 @@ nav #theme:hover{background:var(--accent);color:#fff}
 #theme:hover .ic{transform:rotate(180deg) scale(1.15)}
 .formula{font-family:Cambria,Georgia,serif;letter-spacing:.5px;color:var(--accent2)}
 @media(max-width:640px){main{padding:14px}nav{padding:10px 12px}header{padding:18px 16px}header h1{font-size:1.4rem}.card{padding:14px}#t1,#t2,#tc{overflow-x:auto}table{min-width:520px}nav #theme{margin-left:0}}
+
+.note p{line-height:1.7;margin:0 0 12px;text-align:justify}.note p:last-child{margin-bottom:0}.note{border-left:4px solid var(--accent)}
